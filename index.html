@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dog API</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Dog API</h1>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Порода</label>
+                <select id="breed" class="form-select">
+                    <option value="">Усі породи</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Підпорода</label>
+                <select id="subBreed" class="form-select" disabled>
+                    <option value="">Усі підпороди</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Кількість фотографій</label>
+                <input id="count" type="number"
+                       class="form-control" min="1" max="50"
+                       placeholder="Введіть кількість">
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mb-3">
+            <button id="randomBtn" class="btn btn-primary">
+                Випадкові фотографії
+            </button>
+
+            <button id="allBtn" class="btn btn-secondary">
+                Усі фотографії
+            </button>
+
+            <button id="breedsBtn" class="btn btn-secondary">
+                Список порід
+            </button>
+
+            <button id="subBreedsBtn" class="btn btn-secondary">
+                Список підпорід
+            </button>
+            
+            <button id="multiBtn" class="btn btn-secondary">
+                Підпороди кількох порід
+            </button>
+        </div>
+
+        <div id="warning" class="alert alert-warning d-none"></div>
+
+        <div id="result"></div>
+
+        <div id="gallery" class="row g-3"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
