@@ -27,7 +27,13 @@ async function loadBreeds() {
     }
 }
 
+let breedRequestId = 0;
+
 breed.addEventListener('change', async () => {
+    const requestId = ++breedRequestId;
+
+    hideWarning();
+
     subBreed.innerHTML = '<option value="">Усі підпороди</option>';
     subBreed.disabled = true;
 
@@ -38,13 +44,19 @@ breed.addEventListener('change', async () => {
     try {
         const names = await request(`/breed/${breed.value}/list`);
 
+        if (requestId !== breedRequestId) {
+            return;
+        }
+
         for (const name of names) {
             subBreed.add(new Option(name, name));
         }
 
         subBreed.disabled = names.length === 0;
     } catch (error) {
-        showWarning(error.message);
+        if (requestId === breedRequestId) {
+            showWarning(error.message);
+        }
     }
 });
 
@@ -109,6 +121,11 @@ document.getElementById('randomBtn').addEventListener('click', async () => {
     try {
         const images = await request(endpoint);
         showImages(images);
+        const received = Array.isArray(images) ? images.length : 1;
+
+        if (received < n) {
+         showWarning(`Сервер повернув ${received} із ${n} фотографій.`);
+        }
     } catch (error) {
         showWarning(error.message);
     }
